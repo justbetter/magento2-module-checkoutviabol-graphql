@@ -36,7 +36,7 @@ Configure where the customer is redirected to in `Stores > Configuration > Sales
 
 | Field        | Description                                                                                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Success path | Path on your frontend after a successful payment, e.g. `checkout/success`. Guest orders get a `token` query parameter, which can be used with `guestOrderByToken`. |
+| Success path | Path on your frontend after a successful payment, e.g. `checkout/success`. When the Magento session placed the order, guest orders get a `token` query parameter, which can be used with `guestOrderByToken`. Orders placed with GraphQL have no Magento session, so they get the success path without a token. Use the order your frontend stored when it placed the order. |
 | Cancel path  | Path on your frontend when the payment is cancelled or fails. Use this to reactivate the cart.                                                                     |
 | Checkout return path | Path on your frontend to return to after filling in the details at bol, e.g. `checkout/bol-return`. Gets `sid`, `nonce` and `session-result` query parameters. Required for `startCvbCheckout`. |
 | Cart path    | Path on your frontend when the customer cancels at bol before placing the order, e.g. `cart`.                                                                     |
@@ -59,6 +59,10 @@ mutation {
 ```
 
 `cvb_redirect_url` is only filled once per order, for orders paid with bol.checkout that are still pending payment.
+
+### Return and webhook at the same time
+
+bol can send the customer back to `/cvb/order/verify` and send the `PaymentCompletedV1` webhook at the same moment. Without a lock, both requests process the payment, which gives two invoices and two order confirmation e-mails. This module runs these requests one at a time, so the second request sees the paid order and does not invoice or e-mail again.
 
 ### Full checkout
 
