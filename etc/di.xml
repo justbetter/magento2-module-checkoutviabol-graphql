@@ -3,4 +3,13 @@
     <type name="Bol\CheckoutViaBol\Service\UrlService">
         <plugin name="justbetter_checkoutviabol_graphql_urls" type="JustBetter\CheckoutViaBolGraphQl\Plugin\UrlServicePlugin"/>
     </type>
+    <type name="Bol\CheckoutViaBol\Service\RedirectService">
+        <plugin name="justbetter_checkoutviabol_graphql_redirects" type="JustBetter\CheckoutViaBolGraphQl\Plugin\RedirectServicePlugin"/>
+    </type>
+    <type name="Bol\CheckoutViaBol\Controller\Order\Verify">
+        <plugin name="justbetter_checkoutviabol_graphql_lock" type="JustBetter\CheckoutViaBolGraphQl\Plugin\LockPlugin"/>
+    </type>
+    <type name="Bol\CheckoutViaBol\Controller\Order\Webhook">
+        <plugin name="justbetter_checkoutviabol_graphql_lock" type="JustBetter\CheckoutViaBolGraphQl\Plugin\LockPlugin"/>
+    </type>
 </config>
